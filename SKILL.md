@@ -19,6 +19,7 @@ description: >
 - 登录态失效（报「登录状态可能已失效」/被跳到登录页）只能让用户在 GUI 里扫码重新登录，脚本做不了。
 - 开着 GUI 的话它是旧代码 + 旧缓存：要用 GUI 得先重启；平时直接用下面的无头脚本，别两个同时跑。
 - 换机器时用环境变量覆盖：`FANQIE_TOOL_DIR`（工具目录）、`FANQIE_BOOK_ID`（作品 ID）、`FANQIE_CH_DIR`（章节目录）。
+- 上游依赖：本 skill 只是 [rockbenben/fanqie-publisher](https://github.com/rockbenben/fanqie-publisher)（MIT）的封装，`fanqie_upload.py` / `fanqie_ext.py` 在工具目录里不在本仓库；别人的安装步骤见 README「别人怎么用（前置依赖）」。
 
 ## 本地文件规则
 
