@@ -116,7 +116,22 @@ $fq = "C:\Users\23299\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\
 | `FANQIE_BOOK_ID` | 作品 ID | `.gui_state.json` 的 `last_book_id_<账号>` → 兜底 `7723215345497934873` |
 | `FANQIE_CH_DIR` | 本地章节目录 | `config.json` 的 `chapters_dir` → 兜底 `C:\Users\23299\Desktop\novel\优化版分章` |
 
-克隆到别的电脑复用时，除了本 skill 还需要：本机有 fanqie-publisher 工具、`pip install playwright`、并完成一次作者后台登录（`.auth_state.json`）。
+## 别人怎么用（前置依赖）
+
+这个仓库只是 skill 外壳：`scripts/fq.py` 是对上游开源项目
+[rockbenben/fanqie-publisher](https://github.com/rockbenben/fanqie-publisher)（MIT）的封装，
+真正干活的 `fanqie_upload.py` / `fanqie_ext.py` 不在本仓库里。别人第一次用：
+
+1. 装 Python 3.10+，`pip install playwright`，再 `playwright install chromium`
+2. 下载上游工具 [rockbenben/fanqie-publisher](https://github.com/rockbenben/fanqie-publisher)
+   （ZIP 解压或 `git clone`），先用它的界面登录一次番茄作者后台（生成 `.auth_state.json`）
+3. 把本 skill 放进你的 agent 的 skills 目录，设 3 个环境变量：
+   - `FANQIE_TOOL_DIR` = 上游工具目录（如 `...\fanqie-publisher-main`）
+   - `FANQIE_BOOK_ID` = 你自己的作品 ID
+   - `FANQIE_CH_DIR` = 你的章节目录
+4. 跑 `python fq.py status` 验证：能列出章数/状态就通了
+
+注意：`references/troubleshooting.md` 里「继续编辑」弹窗补丁打在本机 `fanqie_upload.py` 上，上游版本没带的话按文档自己打一下。
 
 ## 本地文件规则
 
